@@ -1066,7 +1066,8 @@ const CLOTHES = [
              줄 맨 앞에 "## "를 붙이면 작은 제목이 됩니다.
    글이 하나도 없으면 글 칸은 사이트에 보이지 않습니다. */
 /* ▼ 영화·드라마 목록: F 쪽 위의 "영화 · 드라마" 칸을 누르면 열리는 화면에 나옵니다 (책 목록은 아래 BOOKS)
-   영화는 옷장처럼 줄마다 옆으로 넘겨 봅니다. { group } 줄이 한 줄(시리즈나 갈래)의 시작이고, 그 아래 영화들이 그 줄에 놓입니다.
+   영화는 옷장처럼 줄마다 옆으로 넘겨 봅니다. { group } 줄이 한 줄(장르)의 시작이고, 그 아래 영화들이 그 줄에 놓입니다.
+   새 영화는 맞는 장르 줄 아래에 넣고, 같은 시리즈는 붙여서 적습니다. 장르: SF · 액션 · 어드벤처 · 판타지 · 애니메이션 · 범죄·스릴러 (없는 장르는 새 줄을 만듦)
    줄    : { group: "줄 이름", en: "영어 이름(크게 보임)", hue: 줄의 색(0~360. 0 빨강, 40 주황, 140 초록, 215 파랑, 265 보라) }
    영화  : { title: "제목", en: "포스터 자리에 크게 적히는 영어 제목", year: 개봉 연도, by: "감독", why: "한 줄 이유 (비우면 이유 미작성)" }
    포스터: img 에 포스터 그림 주소를 적으면 카드에 포스터가 보입니다. 그림 파일을 사이트에 넣어 둔 것이 아니라 영화 정보 사이트 TMDB(themoviedb.org)에 있는
@@ -1074,44 +1075,29 @@ const CLOTHES = [
            새 영화의 포스터 주소: TMDB 에서 영화를 찾아 포스터 그림 주소의 맨 끝 파일 이름(…….jpg)을 TMDB + "파일 이름" 자리에 적습니다 */
 const TMDB = "https://image.tmdb.org/t/p/w342/";
 const MOVIES = [
-  { group: "매트릭스", en: "The Matrix", hue: 140 },
+  /* 영화는 장르별로 한 줄씩 (같은 시리즈는 한 줄 안에서 이어서 놓음). 맨 끝 줄은 드라마 */
+  { group: "SF", en: "Sci-Fi", hue: 215 },
   { title: "매트릭스", en: "The Matrix", year: 1999, by: "워쇼스키 자매", why: "", img: TMDB + "fxBxoXFAYKWde6lKzXxSusn18Av.jpg" },
   { title: "매트릭스 2: 리로디드", en: "The Matrix Reloaded", year: 2003, by: "워쇼스키 자매", why: "", img: TMDB + "5RsZJfcXUndClV1vaI68V2shJOs.jpg" },
   { title: "매트릭스 3: 레볼루션", en: "The Matrix Revolutions", year: 2003, by: "워쇼스키 자매", why: "", img: TMDB + "wLS7CaUNyz4hVwCxj7mXhX66A7r.jpg" },
-  { group: "트랜스포터", en: "Transporter", hue: 215 },
-  { title: "트랜스포터", en: "The Transporter", year: 2002, by: "루이 르테리에 · 원규", why: "", img: TMDB + "jeyqPXokegkeOjsvk4kSTeMRz78.jpg" },
-  { title: "트랜스포터 엑스트림", en: "Transporter 2", year: 2005, by: "루이 르테리에", why: "", img: TMDB + "5jGQurjRp221eM1RvivGPUQQMmq.jpg" },
-  { title: "트랜스포터: 라스트 미션", en: "Transporter 3", year: 2008, by: "올리비에 메가톤", why: "", img: TMDB + "ai5gzHA5uWT0krEXrMfepdmJ6Qg.jpg" },
-  { group: "애니메이션", en: "Animation", hue: 32 },
-  { title: "몬스터 주식회사", en: "Monsters, Inc.", year: 2001, by: "피트 닥터", why: "", img: TMDB + "fnDLrtEoIrxTCWUvuurMzOzQGpQ.jpg" },
-  { title: "니모를 찾아서", en: "Finding Nemo", year: 2003, by: "앤드루 스탠턴", why: "", img: TMDB + "9ViCYfZ0whpwtKbM2WJP5PfsG2x.jpg" },
-  { group: "토이 스토리", en: "Toy Story", hue: 205 },
-  { title: "토이 스토리", en: "Toy Story", year: 1995, by: "존 래시터", why: "", img: TMDB + "vbyG1nMCI5QnaW5JEGtuTTuNcI3.jpg" },
-  { title: "토이 스토리 2", en: "Toy Story 2", year: 1999, by: "존 래시터", why: "", img: TMDB + "gXUNsdIIn6NiEBvh8Mq6gjgVPm0.jpg" },
-  { title: "토이 스토리 3", en: "Toy Story 3", year: 2010, by: "리 언크리치", why: "", img: TMDB + "hbUWahBLUon8RaIb9Tq7aWCBCtS.jpg" },
-  { title: "토이 스토리 4", en: "Toy Story 4", year: 2019, by: "조시 쿨리", why: "", img: TMDB + "9P8IX4UyH3QFLL4MV6GZyuOB7Ue.jpg" },
-  { group: "크리스토퍼 놀란", en: "Christopher Nolan", hue: 265 },
   { title: "인셉션", en: "Inception", year: 2010, by: "크리스토퍼 놀란", why: "", img: TMDB + "atSxEGstxXRoSKDQFBgqQ5lpGSt.jpg" },
   { title: "인터스텔라", en: "Interstellar", year: 2014, by: "크리스토퍼 놀란", why: "", img: TMDB + "gDN2NWtHbs8ZWEBQM8Dh5OVXdb4.jpg" },
   { title: "테넷", en: "Tenet", year: 2020, by: "크리스토퍼 놀란", why: "", img: TMDB + "i91wnVqkJf5ykDJq0XmIusvPFL3.jpg" },
-  { group: "스릴러", en: "Thriller", hue: 190 },
-  { title: "셔터 아일랜드", en: "Shutter Island", year: 2010, by: "마틴 스코세이지", why: "", img: TMDB + "5gEu0DqMtRj6IB98BGlb8FyyUtZ.jpg" },
-  { group: "한국 영화", en: "Korean Films", hue: 15 },
-  { title: "신세계", en: "New World", year: 2013, by: "박훈정", why: "", img: TMDB + "q5MGtIpU5uxuAKmTznyxx7pxdPc.jpg" },
-  { title: "곡성", en: "The Wailing", year: 2016, by: "나홍진", why: "", img: TMDB + "k9AKtgRErXjz14lFHL2IJVCgwOT.jpg" },
-  { title: "사바하", en: "Svaha", year: 2019, by: "장재현", why: "", img: TMDB + "9NvqPjMwjQ2hGwSEXcZ1VZ4mqVS.jpg" },
-  { group: "쥬라기 공원 · 월드", en: "Jurassic", hue: 85 },
+  { title: "듄", en: "Dune", year: 2021, by: "드니 빌뇌브", why: "", img: TMDB + "7zV8FTYofAORGm0Umgh1mNNCym8.jpg" },
+  { title: "듄: 파트 2", en: "Dune: Part Two", year: 2024, by: "드니 빌뇌브", why: "", img: TMDB + "8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg" },
+  { title: "듄: 파트 3", en: "Dune: Part Three", year: 2026, by: "드니 빌뇌브", why: "", img: TMDB + "9gbBQGNb9q5HEEbU69uyxcwR1r.jpg" },
+  { group: "액션", en: "Action", hue: 5 },
+  { title: "트랜스포터", en: "The Transporter", year: 2002, by: "루이 르테리에 · 원규", why: "", img: TMDB + "jeyqPXokegkeOjsvk4kSTeMRz78.jpg" },
+  { title: "트랜스포터 엑스트림", en: "Transporter 2", year: 2005, by: "루이 르테리에", why: "", img: TMDB + "5jGQurjRp221eM1RvivGPUQQMmq.jpg" },
+  { title: "트랜스포터: 라스트 미션", en: "Transporter 3", year: 2008, by: "올리비에 메가톤", why: "", img: TMDB + "ai5gzHA5uWT0krEXrMfepdmJ6Qg.jpg" },
+  { group: "어드벤처", en: "Adventure", hue: 85 },
   { title: "쥬라기 공원", en: "Jurassic Park", year: 1993, by: "스티븐 스필버그", why: "", img: TMDB + "m4T4h20ame5nG7a5iNPCwk0pHEG.jpg" },
   { title: "쥬라기 공원 2: 잃어버린 세계", en: "The Lost World", year: 1997, by: "스티븐 스필버그", why: "", img: TMDB + "7l5RrmZu8xSOAVC1o5yhPKveQK0.jpg" },
   { title: "쥬라기 공원 3", en: "Jurassic Park III", year: 2001, by: "조 존스턴", why: "", img: TMDB + "c2JnznwLwZYLqUqjouDXqjTrUc1.jpg" },
   { title: "쥬라기 월드", en: "Jurassic World", year: 2015, by: "콜린 트레보로우", why: "", img: TMDB + "zJ5pZvsd5I8HYnRRAvLE2tSxtOW.jpg" },
   { title: "쥬라기 월드: 폴른 킹덤", en: "Fallen Kingdom", year: 2018, by: "J.A. 바요나", why: "", img: TMDB + "xR2VgpNxElFOJBul0q7ULiT0ayF.jpg" },
   { title: "쥬라기 월드: 도미니언", en: "Dominion", year: 2022, by: "콜린 트레보로우", why: "", img: TMDB + "upGiyJeCbG61899TXiY01mxdjEF.jpg" },
-  { group: "듄", en: "Dune", hue: 42 },
-  { title: "듄", en: "Dune", year: 2021, by: "드니 빌뇌브", why: "", img: TMDB + "7zV8FTYofAORGm0Umgh1mNNCym8.jpg" },
-  { title: "듄: 파트 2", en: "Dune: Part Two", year: 2024, by: "드니 빌뇌브", why: "", img: TMDB + "8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg" },
-  { title: "듄: 파트 3", en: "Dune: Part Three", year: 2026, by: "드니 빌뇌브", why: "", img: TMDB + "9gbBQGNb9q5HEEbU69uyxcwR1r.jpg" },
-  { group: "해리 포터", en: "Harry Potter", hue: 352 },
+  { group: "판타지", en: "Fantasy", hue: 265 },
   { title: "해리 포터와 마법사의 돌", en: "The Sorcerer's Stone", year: 2001, by: "크리스 콜럼버스", why: "", img: TMDB + "8YaP48tVfngbURGldWk1I5odsBK.jpg" },
   { title: "해리 포터와 비밀의 방", en: "The Chamber of Secrets", year: 2002, by: "크리스 콜럼버스", why: "", img: TMDB + "bo8FuQPWKLqbg3WgAXYISkwrbZ9.jpg" },
   { title: "해리 포터와 아즈카반의 죄수", en: "The Prisoner of Azkaban", year: 2004, by: "알폰소 쿠아론", why: "", img: TMDB + "anwNl1xbzXoj5Ax1nVw3WoDzHlw.jpg" },
@@ -1120,6 +1106,18 @@ const MOVIES = [
   { title: "해리 포터와 혼혈 왕자", en: "The Half-Blood Prince", year: 2009, by: "데이비드 예이츠", why: "", img: TMDB + "yrGlb3HLtjGp39mv4MJ5UuIHcj4.jpg" },
   { title: "해리 포터와 죽음의 성물 1", en: "The Deathly Hallows: Part 1", year: 2010, by: "데이비드 예이츠", why: "", img: TMDB + "lOXvz8HrgOkp7AXGQp1APKeZqag.jpg" },
   { title: "해리 포터와 죽음의 성물 2", en: "The Deathly Hallows: Part 2", year: 2011, by: "데이비드 예이츠", why: "", img: TMDB + "ehUeFvQeo8Vr2aDIKLsLbC8okcw.jpg" },
+  { group: "애니메이션", en: "Animation", hue: 32 },
+  { title: "토이 스토리", en: "Toy Story", year: 1995, by: "존 래시터", why: "", img: TMDB + "vbyG1nMCI5QnaW5JEGtuTTuNcI3.jpg" },
+  { title: "토이 스토리 2", en: "Toy Story 2", year: 1999, by: "존 래시터", why: "", img: TMDB + "gXUNsdIIn6NiEBvh8Mq6gjgVPm0.jpg" },
+  { title: "토이 스토리 3", en: "Toy Story 3", year: 2010, by: "리 언크리치", why: "", img: TMDB + "hbUWahBLUon8RaIb9Tq7aWCBCtS.jpg" },
+  { title: "토이 스토리 4", en: "Toy Story 4", year: 2019, by: "조시 쿨리", why: "", img: TMDB + "9P8IX4UyH3QFLL4MV6GZyuOB7Ue.jpg" },
+  { title: "몬스터 주식회사", en: "Monsters, Inc.", year: 2001, by: "피트 닥터", why: "", img: TMDB + "fnDLrtEoIrxTCWUvuurMzOzQGpQ.jpg" },
+  { title: "니모를 찾아서", en: "Finding Nemo", year: 2003, by: "앤드루 스탠턴", why: "", img: TMDB + "9ViCYfZ0whpwtKbM2WJP5PfsG2x.jpg" },
+  { group: "범죄 · 스릴러", en: "Crime & Thriller", hue: 190 },
+  { title: "셔터 아일랜드", en: "Shutter Island", year: 2010, by: "마틴 스코세이지", why: "", img: TMDB + "5gEu0DqMtRj6IB98BGlb8FyyUtZ.jpg" },
+  { title: "신세계", en: "New World", year: 2013, by: "박훈정", why: "", img: TMDB + "q5MGtIpU5uxuAKmTznyxx7pxdPc.jpg" },
+  { title: "곡성", en: "The Wailing", year: 2016, by: "나홍진", why: "", img: TMDB + "k9AKtgRErXjz14lFHL2IJVCgwOT.jpg" },
+  { title: "사바하", en: "Svaha", year: 2019, by: "장재현", why: "", img: TMDB + "9NvqPjMwjQ2hGwSEXcZ1VZ4mqVS.jpg" },
   /* 드라마: 영화와 같은 방식. year 는 첫 방영 연도, by 는 만든 사람 */
   { group: "드라마", en: "Series", hue: 300 },
   { title: "로스트 룸", en: "The Lost Room", year: 2006, by: "크리스토퍼 리온 · 로라 하컴", why: "", img: TMDB + "ixfo1ysvboBxYehdDDC9D0T3Q33.jpg" },
