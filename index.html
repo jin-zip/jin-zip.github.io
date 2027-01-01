@@ -8,6 +8,18 @@
 <title>JIN's Archive</title>
 <meta property="og:title" content="JIN's Archive">
 <meta property="og:type" content="website">
+<!-- ▼ 링크를 카톡·인스타 등에 보냈을 때 같이 뜨는 그림(og.png)과, 브라우저 탭·홈 화면에 뜨는 아이콘(icon.png · apple-touch-icon.png).
+     이 그림 세 장은 index.html 과 같은 자리에 같이 올려야 합니다 (미리보기 그림은 사이트 밖에서 주소로 가져가기 때문에 파일 안에 넣을 수 없음).
+     미리보기에 같이 뜨는 한 줄 설명을 넣으려면 아래 줄의 앞뒤 화살표 표시를 지우고 "여기에 한 줄 소개" 자리에 직접 쓰면 됩니다 -->
+<!-- <meta name="description" property="og:description" content="여기에 한 줄 소개"> -->
+<meta property="og:site_name" content="JIN's Archive">
+<meta property="og:url" content="https://jin-zip.github.io/">
+<meta property="og:image" content="https://jin-zip.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   /* 기기가 어두운 모드여도 항상 밝은 화면으로 보입니다 */
@@ -1088,12 +1100,13 @@ const TMDB = "https://image.tmdb.org/t/p/w342/";
 const MOVIES = [
   /* 영화는 장르별로 한 줄씩. 적은 순서대로 보이고, 줄 안에서는 최신작을 위에 적음 (같은 시리즈는 붙여서, 최신 편부터). 맨 끝 줄은 드라마 */
   { group: "SF", en: "Sci-Fi", hue: 215 },
+  /* 인셉션은 "5위 안에 드는 영화"라서 연도와 상관없이 줄 맨 앞에 둠 */
+  { title: "인셉션", en: "Inception", year: 2010, by: "크리스토퍼 놀란", why: "", img: TMDB + "atSxEGstxXRoSKDQFBgqQ5lpGSt.jpg" },
   { title: "듄: 파트 3", en: "Dune: Part Three", year: 2026, by: "드니 빌뇌브", why: "", img: TMDB + "9gbBQGNb9q5HEEbU69uyxcwR1r.jpg" },
   { title: "듄: 파트 2", en: "Dune: Part Two", year: 2024, by: "드니 빌뇌브", why: "", img: TMDB + "8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg" },
   { title: "듄", en: "Dune", year: 2021, by: "드니 빌뇌브", why: "", img: TMDB + "7zV8FTYofAORGm0Umgh1mNNCym8.jpg" },
   { title: "테넷", en: "Tenet", year: 2020, by: "크리스토퍼 놀란", why: "", img: TMDB + "i91wnVqkJf5ykDJq0XmIusvPFL3.jpg" },
   { title: "인터스텔라", en: "Interstellar", year: 2014, by: "크리스토퍼 놀란", why: "", img: TMDB + "gDN2NWtHbs8ZWEBQM8Dh5OVXdb4.jpg" },
-  { title: "인셉션", en: "Inception", year: 2010, by: "크리스토퍼 놀란", why: "", img: TMDB + "atSxEGstxXRoSKDQFBgqQ5lpGSt.jpg" },
   { title: "매트릭스 3: 레볼루션", en: "The Matrix Revolutions", year: 2003, by: "워쇼스키 자매", why: "", img: TMDB + "wLS7CaUNyz4hVwCxj7mXhX66A7r.jpg" },
   { title: "매트릭스 2: 리로디드", en: "The Matrix Reloaded", year: 2003, by: "워쇼스키 자매", why: "", img: TMDB + "5RsZJfcXUndClV1vaI68V2shJOs.jpg" },
   { title: "매트릭스", en: "The Matrix", year: 1999, by: "워쇼스키 자매", why: "", img: TMDB + "fxBxoXFAYKWde6lKzXxSusn18Av.jpg" },
