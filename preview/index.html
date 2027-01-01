@@ -344,16 +344,19 @@
     .door:hover .pile.fan img:nth-child(4) { transform: rotate(10deg) translateX(3px); }
     .door:hover .pile.fan img:nth-child(6) { transform: rotate(10deg) translateX(4px); }
   }
-  /* 옷장·영화 칸 위쪽에 작게 흘러가는 사진 줄: 안에 뭐가 있는지 살짝 보여 줌. 아주 천천히 왼쪽으로 흐르고 양 끝은 흐려짐.
+  /* 옷장 화면과 영화 화면 맨 위에 작게 흘러가는 사진 줄: 안에 있는 것들이 무작위로 지나감. 아주 천천히 왼쪽으로 흐르고 양 끝은 흐려짐.
      같은 사진 묶음이 두 번 이어져 있어서 절반만큼 가면 처음 모습과 똑같아짐 (끊김 없이 돎). 속도는 스크립트가 사진 수에 맞춰 정함 */
-  .quick .door .flow { display: block; align-self: stretch; margin: 0 -16px auto; overflow: hidden; animation: swap-in .6s ease both;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  .flow { display: block; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .flow-track { display: flex; width: max-content; animation: flow 72s linear infinite; will-change: transform; }
   .flow img { display: block; flex: none; height: 52px; width: auto; aspect-ratio: 5 / 6; margin-right: 8px; object-fit: cover; border-radius: 8px; background: #fff; }
   .flow.poster img { aspect-ratio: 2 / 3; background: #1c1a18; }
   @keyframes flow { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .flow-track, .quick .door .flow { animation: none; } }
-  @media (min-width: 700px) { .quick .door .flow { margin: 0 -20px auto; } .flow img { height: 62px; margin-right: 10px; border-radius: 9px; } }
+  .closet:not(.open) .flow-track, .reader:not(.open) .flow-track { animation-play-state: paused; }   /* 화면이 닫혀 있는 동안은 멈춤 */
+  .cl-flow { flex: none; padding: 2px 0 8px; }
+  .mv-flow { height: 52px; margin: 14px -14px 4px; }
+  @media (prefers-reduced-motion: reduce) { .flow-track { animation: none; } }
+  @media (min-width: 700px) { .flow img { height: 62px; margin-right: 10px; border-radius: 9px; } .mv-flow { height: 62px; margin: 16px -28px 6px; } }
   .quick .door .art { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; color: #e6d6b4; background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(230 214 180 / 0.22); }
   .quick .door .art svg { width: 26px; height: 26px; }
   .quick .door b { font-size: 18px; }
@@ -848,6 +851,7 @@
     <button type="button" class="cl-close" id="cl-close">← 돌아가기 <span class="en" lang="en">Back</span></button>
     <p class="eyebrow">CLOSET</p>
   </div>
+  <div class="cl-flow cl-in" id="cl-flow"></div>
   <div class="cl-scroll cl-in" id="cl-scroll"></div>
 </div>
 
@@ -1654,54 +1658,51 @@ function stockPile() {
   ];
   return el("span", { className: "pile logo" }, ...cards.map(src => el("img", { src, alt: "" })));
 }
+/* 옷장 화면과 영화 화면 맨 위에 작게 흘러가는 사진 줄. 화면을 열 때마다 사진이 무작위로 뽑히고 순서도 달라짐 */
+const shuffled = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
+function flowStrip(srcs, kind) {
+  let list = srcs.slice();
+  while (list.length < 24) list = list.concat(srcs);   /* 넓은 화면에서도 줄이 비지 않게 채움 */
+  const track = el("span", { className: "flow-track" });
+  for (let n = 0; n < 2; n++) list.forEach(src => track.append(el("img", { src, alt: "", decoding: "async", referrerPolicy: "no-referrer" })));
+  track.style.animationDuration = list.length * 3 + "s";   /* 사진 한 장이 지나가는 데 3초쯤 */
+  const box = el("span", { className: "flow " + kind }, track);
+  box.setAttribute("aria-hidden", "true");
+  return box;
+}
+/* 영화 화면의 줄: 포스터는 바깥(TMDB)에서 불러오므로 자리만 먼저 잡아 두고, 불러와지면 채움. 안 불러와지면 자리를 없앰 */
+function posterBand(room) {
+  const band = el("div", { className: "mv-flow" });
+  const srcs = shuffled(room.items.filter(item => /^https?:/.test(item.img || ""))).slice(0, 14).map(item => item.img.replace("/t/p/w342/", "/t/p/w154/"));
+  const ok = [];
+  let left = srcs.length;
+  const done = () => { if (--left > 0) return; if (ok.length >= 6) band.append(flowStrip(ok, "poster")); else band.hidden = true; };
+  if (!left) band.hidden = true;
+  srcs.forEach(src => {
+    const pic = new Image();
+    pic.referrerPolicy = "no-referrer";
+    pic.onload = () => { ok.push(src); done(); };
+    pic.onerror = done;
+    pic.src = src;
+  });
+  return band;
+}
+
 /* 맨 위 바로가기 칸. 네 칸을 다 만들어 두고, 지금 보는 쪽의 칸만 보이게 함 (어느 쪽에 나올지는 위의 DOORS 에서 정함) */
 function setupQuick() {
   const box = document.getElementById("quick");
-  /* 칸마다 위쪽에 들어가는 그림: 옷장·영화는 작게 흘러가는 사진 줄, 주식은 로고 카드 세 장, 나머지는 선 그림 */
+  /* 칸마다 왼쪽 위에 들어가는 그림: 옷장은 옷 사진 묶음(폰 네 장, 넓은 화면 여섯 장), 주식은 로고 카드 세 장, 나머지는 선 그림.
+     옷장 칸의 사진을 바꾸려면 아래 "br1", "t5" … 자리에 파일 맨 아래 IMG 에 있는 사진 이름을 적으면 됩니다 */
   const ART = {
     books: '<path d="M4 5.5c2.6-1 5.4-1 8 .6v13c-2.6-1.6-5.400-1.600-8-.6z"/><path d="M20 5.500c-2.600-1-5.400-1-8 .6v13c2.600-1.600 5.400-1.600 8-.6z"/>',
     food: '<path d="M7 3v7a2 2 0 0 0 2 2v9"/><path d="M5 3v5"/><path d="M11 3v5a2 2 0 0 1-2 2"/><path d="M17 21v-8c-1.500-.5-2.500-2-2.500-4.500C14.500 5.500 15.500 3 17 3z"/>',
     stocks: '<path d="M4 19h16"/><path d="M5 15l4.500-4.500 3.500 3L19 7"/><path d="M15 7h4v4"/>',
     movies: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.500 4v16M16.500 4v16M3 9h4.500M3 15h4.500M16.500 9H21M16.500 15H21"/>'
   };
-  /* 옷장·영화 칸의 흘러가는 사진 줄. 들어올 때마다 사진이 무작위로 뽑히고 순서도 달라짐.
-     FLOW 를 false 로 바꾸면 예전 모습(옷장: 겹쳐 놓은 옷 사진, 영화: 선 그림)으로 돌아갑니다 */
-  const FLOW = true;
-  const shuffled = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
-  const flow = (srcs, kind) => {
-    let list = srcs.slice();
-    while (list.length < 24) list = list.concat(srcs);   /* 넓은 화면에서도 줄이 비지 않게 채움 */
-    const track = el("span", { className: "flow-track" });
-    for (let n = 0; n < 2; n++) list.forEach(src => track.append(el("img", { src, alt: "", decoding: "async", referrerPolicy: "no-referrer" })));
-    track.style.animationDuration = list.length * 3 + "s";   /* 사진 한 장이 지나가는 데 3초쯤 */
-    const box = el("span", { className: "flow " + kind }, track);
-    box.setAttribute("aria-hidden", "true");
-    return box;
-  };
-  const icon = key => el("span", { className: "art", innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ART[key] + "</svg>" });
-  /* 영화 포스터는 바깥(TMDB)에서 불러오므로, 먼저 선 그림을 두고 포스터가 불러와지면 흘러가는 줄로 바꿈 (안 불러와지면 선 그림 그대로) */
-  const posterFlow = key => {
-    const holder = icon(key);
-    const srcs = shuffled(ROOMS[key].items.filter(item => /^https?:/.test(item.img || ""))).slice(0, 14).map(item => item.img.replace("/t/p/w342/", "/t/p/w154/"));
-    const ok = [];
-    let left = srcs.length;
-    const done = () => { if (--left === 0 && ok.length >= 6) holder.replaceWith(flow(ok, "poster")); };
-    srcs.forEach(src => {
-      const pic = new Image();
-      pic.referrerPolicy = "no-referrer";
-      pic.onload = () => { ok.push(src); done(); };
-      pic.onerror = done;
-      pic.src = src;
-    });
-    return holder;
-  };
-  const closetPics = () => shuffled(CLOTHES.filter(item => IMG[item.front])).slice(0, 24).map(item => IMG[item.front]);
   const art = key => key === "closet"
-    ? (FLOW && closetPics().length >= 6 ? flow(closetPics(), "clothes")
-      : el("span", { className: "pile fan" }, ...["br1", "t5", "s81", "h1", "p19", "ac14"].filter(k => IMG[k]).map(k => el("img", { src: IMG[k], alt: "" }))))
+    ? el("span", { className: "pile fan" }, ...["br1", "t5", "s81", "h1", "p19", "ac14"].filter(k => IMG[k]).map(k => el("img", { src: IMG[k], alt: "" })))
     : key === "stocks" ? stockPile()
-    : FLOW && key === "movies" ? posterFlow(key)
-    : icon(key);
+    : el("span", { className: "art", innerHTML: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ART[key] + "</svg>" });
   const tile = (key, side, title, en, sub, open) => {
     const door = el("button", { type: "button", className: "door reveal" }, art(key),
       el("b", {}, el("span", { className: "en", lang: "en", textContent: en }), title),
@@ -1829,7 +1830,7 @@ function openRoom(room, opener) {
     /* 포스터를 바깥(TMDB)에서 불러오는 영화가 있으면 맨 아래에 출처를 적음 */
     const credit = room.items.some(item => /tmdb\.org/.test(item.img || ""))
       ? el("div", { className: "mv-credit" }, "포스터 출처 ", el("a", { href: "https://www.themoviedb.org/", target: "_blank", rel: "noopener", textContent: "TMDB" })) : "";
-    showReader([...head, el("div", { className: "mv-screen", lang: "en", textContent: "SCREEN" }), ...rows,
+    showReader([...head, el("div", { className: "mv-screen", lang: "en", textContent: "SCREEN" }), posterBand(room), ...rows,
       el("div", { className: "mv-hint", textContent: "옆으로 밀어 넘기고, 포스터를 누르면 뒤집힙니다" }), credit], opener, true, Object.keys(ROOMS).find(k => ROOMS[k] === room));
     /* 열 때마다 줄을 처음 자리로 되돌리고, 넘길 것이 없는 줄의 좌우 버튼은 숨김 */
     rows.forEach(row => {
@@ -2115,6 +2116,9 @@ function openCloset(e, opener) {
   const row = closet.rows[s];
   box.querySelectorAll(".cl-card.flipped").forEach(card => card.classList.remove("flipped"));
   box.querySelectorAll(".cl-strip").forEach(strip => { if (strip.reset) strip.reset(); else strip.scrollLeft = 0; });
+  /* 맨 위에 작게 흘러가는 줄: 열 때마다 옷 24벌을 무작위로 다시 뽑음 */
+  const pics = shuffled(CLOTHES.filter(item => IMG[item.front])).slice(0, 24).map(item => IMG[item.front]);
+  document.getElementById("cl-flow").replaceChildren(...(pics.length >= 6 ? [flowStrip(pics, "clothes")] : []));
   sc.scrollTop = row.offsetTop - (sc.clientHeight - row.offsetHeight) / 2;
   closetFocus();
 
