@@ -1109,7 +1109,15 @@ const MOVIES = [
   { title: "해리 포터와 불사조 기사단", en: "The Order of the Phoenix", year: 2007, by: "데이비드 예이츠", why: "", img: TMDB + "1ItejykqHTbFWbZXdzqlvqriv7K.jpg" },
   { title: "해리 포터와 혼혈 왕자", en: "The Half-Blood Prince", year: 2009, by: "데이비드 예이츠", why: "", img: TMDB + "yrGlb3HLtjGp39mv4MJ5UuIHcj4.jpg" },
   { title: "해리 포터와 죽음의 성물 1", en: "The Deathly Hallows: Part 1", year: 2010, by: "데이비드 예이츠", why: "", img: TMDB + "lOXvz8HrgOkp7AXGQp1APKeZqag.jpg" },
-  { title: "해리 포터와 죽음의 성물 2", en: "The Deathly Hallows: Part 2", year: 2011, by: "데이비드 예이츠", why: "", img: TMDB + "ehUeFvQeo8Vr2aDIKLsLbC8okcw.jpg" }
+  { title: "해리 포터와 죽음의 성물 2", en: "The Deathly Hallows: Part 2", year: 2011, by: "데이비드 예이츠", why: "", img: TMDB + "ehUeFvQeo8Vr2aDIKLsLbC8okcw.jpg" },
+  /* 드라마: 영화와 같은 방식. year 는 첫 방영 연도, by 는 만든 사람 */
+  { group: "드라마", en: "Series", hue: 300 },
+  { title: "로스트 룸", en: "The Lost Room", year: 2006, by: "크리스토퍼 리온 · 로라 하컴", why: "", img: TMDB + "ixfo1ysvboBxYehdDDC9D0T3Q33.jpg" },
+  { title: "브레이킹 배드", en: "Breaking Bad", year: 2008, by: "빈스 길리건", why: "", img: TMDB + "anFx9aTOOYqgS3v7x3R84Kz67ly.jpg" },
+  { title: "워킹 데드", en: "The Walking Dead", year: 2010, by: "프랭크 다라본트", why: "", img: TMDB + "nXzLSn04H4QyapOSwH76R3UE7Iw.jpg" },
+  { title: "셜록", en: "Sherlock", year: 2010, by: "스티븐 모팻 · 마크 게이티스", why: "", img: TMDB + "7eR5mEjNqAWaznTdYfb8JfVpUPp.jpg" },
+  { title: "완다비전", en: "WandaVision", year: 2021, by: "잭 셰퍼", why: "", img: TMDB + "fIjVGtNfl6BgbUiLhvNjYHB0TYi.jpg" },
+  { title: "문나이트", en: "Moon Knight", year: 2022, by: "제러미 슬레이터", why: "", img: TMDB + "h9fjtMeoaI3LrW8avMZoJPoniLZ.jpg" }
 ];
 /* ▼ 음악 목록: 영화와 같은 방식입니다. url 에 들을 수 있는 주소(유튜브 등)를 적으면 누를 때 그 주소가 열리고, url 은 빼도 됩니다
    { title: "곡 제목", by: "가수", why: "추천 이유 한 줄", url: "https://..." }, */
@@ -1176,7 +1184,7 @@ const US_STOCKS = [
 /* 맛집·영화·책·주식 화면: 맨 위 바로가기 칸을 누르면 열립니다 (옷장과 같은 방식) */
 const ROOMS = {
   books:  { title: "책", en: "Books", sub: "읽은 책", items: BOOKS },
-  movies: { title: "영화", en: "Movies", sub: "본 영화", unit: "편", strips: true, items: MOVIES },   /* strips: 옷장처럼 줄마다 옆으로 넘겨 보는 화면 */
+  movies: { title: "영화 · 드라마", en: "Movies & Series", sub: "본 영화와 드라마", unit: "편", strips: true, items: MOVIES },   /* strips: 옷장처럼 줄마다 옆으로 넘겨 보는 화면 */
   food:  { title: "맛집", en: "Restaurants", sub: "가 본 식당 목록", items: FOOD },
   stocks: { title: "주식", en: "Stocks", sub: "섹터별 관심 종목", unit: "개 섹터", note: "개인적으로 지켜보는 목록입니다. 투자 권유가 아닙니다.", items: STOCKS }
 };
@@ -1221,7 +1229,7 @@ const DOORS = [
   { key: "closet", side: "F" },   /* 옷장 */
   { key: "stocks", side: "T" },   /* 주식 */
   { key: "food",   side: "F" },   /* 맛집 */
-  { key: "movies", side: "F" },   /* 영화 */
+  { key: "movies", side: "F" },   /* 영화 · 드라마 */
   { key: "books",  side: "T" }    /* 책 */
 ];
 /* ▼ 음악 칸이 나오는 쪽 ("T" 또는 "F". "" 로 비우면 양쪽에 다 나옵니다) */
