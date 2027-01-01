@@ -242,14 +242,14 @@
   /* 정리: 분야 번호·강조색을 첫 화면과 같은 색 하나로 (T 쪽 파랑, F 쪽 금빛) */
   section { --accent: var(--point); }
   /* 정리: 항목이 하나뿐인 분야는 한 줄을 다 쓰지 않고 옆으로 나란히 */
-  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
-  .list > section { grid-column: 1 / -1; }
-  .list > section.mini { grid-column: auto; }
+  #list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
+  #list > section { grid-column: 1 / -1; }
+  #list > section.mini { grid-column: auto; }
   .mini .cards { grid-template-columns: minmax(0, 1fr); }
   .mini .head::after, .mini .count { display: none; }
   .mini h2 { font-size: 18px; }
   @media (min-width: 700px) {
-    .list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+    #list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 12px; }
     .mini h2 { font-size: 21px; }
   }
 
@@ -537,8 +537,8 @@
   @media (min-width: 700px) { .hero { padding-top: 60px; padding-bottom: 64px; } .hero .intro { font-size: 17px; } .hero .stats b { font-size: 36px; } }
 
   /* ── T / F 두 쪽 ──
-     사이트는 T 쪽과 F 쪽으로 나뉘고, 한 페이지에 차례로 이어집니다. 내려가다 보면 다음 쪽으로 넘어가고, 제목 아래 단추를 누르면 그쪽이 시작되는 자리로 갑니다.
-     <body> 의 data-side 값("T" / "F")은 지금 화면에 보이는 쪽이고, 그에 따라 아래 색과 단추 모양이 바뀝니다 (값은 스크립트가 스크롤에 맞춰 적어 넣음) */
+     사이트는 T 쪽과 F 쪽으로 나뉘고, 제목 아래 단추로 오갑니다.
+     <body> 의 data-side 값이 "T" 인지 "F" 인지에 따라 아래 색과 단추 모양이 바뀝니다 (값은 스크립트가 적어 넣음) */
   /* 단추 두 개: 고른 쪽 밑으로 색 판(::before)이 미끄러져 감. --edge 는 안 고른 단추의 테두리, --fill 은 그 바탕 */
   .tf { --edge: rgb(255 255 255 / 0.16); --edge-on: rgb(255 255 255 / 0.4); --fill: rgb(255 255 255 / 0.05);
     position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 440px; margin-top: 24px; animation: rise .8s cubic-bezier(.2, .8, .2, 1) .2s both; }
@@ -573,24 +573,26 @@
   body[data-side="F"] .hero-f { opacity: 1; }
   body[data-side="F"] .tf { --edge: rgb(18 27 45 / 0.16); --edge-on: rgb(18 27 45 / 0.4); --fill: rgb(18 27 45 / 0.04); }
   body[data-side="F"] .tf::before { transform: translateX(calc(100% + 8px)); background: #0f1a2e; }
-  body[data-side="F"] .type[data-kind="전체"][aria-pressed="true"] i, .side[data-side="F"] .quick .door .go { color: #e6d6b4; }
+  body[data-side="F"] .type[data-kind="전체"][aria-pressed="true"] i, body[data-side="F"] .quick .door .go { color: #e6d6b4; }
 
-  /* 두 쪽의 상자: 한 페이지에 위아래로 이어집니다. 쪽마다 바탕색·줄 색·강조색이 따로 있어서, 내려가다 보면 색이 바뀌는 자리를 지나가게 됨 */
-  .side { --bg: #f3f4f7; --line: #dde1e8; --point: #2a4f8c; padding-bottom: 64px; background: var(--bg); }
-  .side[data-side="F"] { --bg: #f6f1e6; --line: #e3dac8; --point: #9a7233; }
-  .side:last-child { padding-bottom: 0; }
-  /* 둘째 쪽이 시작되는 자리의 띠: 그쪽 글자(T / F)와 이름. 글자는 위쪽 T / F 단추에서 그대로 가져옴. 색은 그쪽 첫 화면 색(T 남색, F 아이보리) */
-  .band { padding: 30px 0 32px; color: #f2f4f8; background: radial-gradient(90% 160% at 100% 0%, var(--hero-g1) 0%, transparent 60%), radial-gradient(70% 140% at 0% 100%, var(--hero-g2) 0%, transparent 55%), var(--hero-bg); }
-  .band .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; }
-  .band b { grid-row: 1 / span 2; font-size: 66px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #e6d6b4; }
-  .band .en { align-self: end; font-size: 11px; letter-spacing: 0.16em; color: var(--hero-sub); }
-  .band small { align-self: start; color: var(--hero-sub); font-size: 13.5px; line-height: 1.5; }
-  .side[data-side="F"] > .band { color: #121b2d; background: radial-gradient(120% 80% at 90% -10%, #fdfaf2 0%, transparent 60%), radial-gradient(90% 70% at -10% 110%, #e7d9bc 0%, transparent 55%), #f1e8d6; }
-  .side[data-side="F"] > .band b { color: #9a7233; }
-  .side[data-side="F"] > .band .en, .side[data-side="F"] > .band small { color: #6f6753; }
-  .band + .wrap > .quick { margin-top: 28px; }
-  @media (min-width: 700px) { .side { padding-bottom: 88px; } .band { padding: 44px 0 46px; } .band b { font-size: 88px; } .band .en { font-size: 12px; } .band small { font-size: 15px; } }
-  @media (prefers-reduced-motion: reduce) { .tf { animation: none; } .tf::before, .tf button, .hero-f { transition: none; } }
+  /* 맨 아래 단추: 반대쪽으로 넘어가기. T 쪽에서는 F 색(아이보리), F 쪽에서는 T 색(남색)으로 보임 */
+  .other { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; width: 100%; margin-top: 44px; padding: 16px 20px 17px; border: 0; border-radius: 22px; overflow: hidden; text-align: left; cursor: pointer;
+    color: #121b2d; background: radial-gradient(120% 160% at 100% 0%, #fdfaf2 0%, transparent 62%), #eee3cc; box-shadow: 0 12px 24px -18px rgb(120 96 48 / 0.7); }
+  .other b { grid-row: 1 / span 2; font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .other .en { align-self: end; font-size: 10px; letter-spacing: 0.16em; color: #6f6753; }
+  .other small { align-self: start; color: #6f6753; font-size: 12.5px; line-height: 1.5; }
+  .other .go { grid-column: 3; grid-row: 1 / span 2; display: flex; color: #9a7233; }
+  body[data-side="F"] .other { color: #f2f4f8; background: radial-gradient(120% 160% at 100% 0%, var(--hero-g3) 0%, transparent 62%), var(--hero-bg); box-shadow: 0 12px 24px -16px rgb(var(--hero-rgb) / 0.9); }
+  body[data-side="F"] .other .en, body[data-side="F"] .other small { color: var(--hero-sub); }
+  body[data-side="F"] .other .go { color: var(--hero-accent); }
+  .other { transition: opacity .6s ease, transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+  .other .go svg { transition: transform .2s; }
+  .other:active { transform: scale(0.985); }
+  @media (hover: hover) { .other.in:hover { transform: translateY(-2px); } .other:hover .go svg { transform: translate(2px, -2px); } }
+  @media (min-width: 700px) { .other { margin-top: 56px; padding: 20px 26px 21px; } }
+  /* 쪽을 바꿀 때 칸들을 눈에 안 띄게 숨긴 상태로 되돌려 두기 위한 것 (그 뒤 처음 열었을 때처럼 차례로 다시 나타남) */
+  .still .reveal, .still .reveal > *, .still .reveal::after { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { .tf { animation: none; } .tf::before, .tf button, .hero-f, .other { transition: none; } }
 
   /* ── 글 읽는 화면: 아래에서 올라옴 ── */
   .reader { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); visibility: hidden; opacity: 0; transform: translateY(28px); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s; }
@@ -665,11 +667,11 @@
 </head>
 <body id="top">
 <script>
-  /* ▼ 사이트는 T 쪽과 F 쪽, 두 쪽으로 나뉘고 한 페이지에 위아래로 이어집니다 (내려가면 다음 쪽이 나오고, 제목 아래 T / F 단추로도 감).
-     FIRST_SIDE : 위에 놓이는 쪽(사이트를 열면 처음 보이는 쪽). "T" 또는 "F" 로 적습니다. 다른 쪽은 그 아래에 이어집니다.
-     주소 끝에 ?t 를 붙이면 T 쪽이 시작되는 자리에서부터 열립니다 (예: .../index.html?t  ·  F 쪽은 ?f) */
-  var FIRST_SIDE = "F";
-  /* 지금 보이는 쪽에 맞춰 색을 바꿈 (폰 브라우저 맨 위 색 포함). 화면이 그려지기 전에 정해 두려고 맨 위에서 한 번 부름 */
+  /* ▼ 사이트는 T 쪽과 F 쪽, 두 쪽으로 나뉩니다 (제목 아래 T / F 단추로 오감).
+     FIRST_SIDE : 사이트를 열면 처음 보이는 쪽. "T" 또는 "F" 로 적습니다.
+     주소 끝에 ?f 를 붙이면 F 쪽이, ?t 를 붙이면 T 쪽이 먼저 열립니다 (예: .../index.html?f) */
+  var FIRST_SIDE = "T";
+  /* 쪽에 맞춰 색을 바꿈 (폰 브라우저 맨 위 색 포함). 화면이 그려지기 전에 정해 두려고 맨 위에서 한 번 부름 */
   function paintSide(side) {
     document.body.dataset.side = side;
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -678,7 +680,7 @@
   (function () {
     var asked = null;
     try { asked = /[?&]([ft])(?:=|&|$)/i.exec(location.search); } catch (err) {}
-    paintSide(asked ? asked[1].toUpperCase() : FIRST_SIDE === "T" ? "T" : "F");
+    paintSide(asked ? asked[1].toUpperCase() : FIRST_SIDE === "F" ? "F" : "T");
   })();
 </script>
 
@@ -689,7 +691,7 @@
     <h1>JIN’s<br><span>Archive</span></h1>
     <!-- ▼ 제목 아래 From Notion 표시. 빼고 싶으면 아래 한 줄을 지우세요 (아이콘은 목록의 Notion 카드 그림을 그대로 씀) -->
     <p class="from">From <img id="from-ic" alt="" width="18" height="18"><b>Notion</b></p>
-    <!-- ▼ T / F 단추. 작은 글씨(주식 · AI · 테크 / 옷 · 음악 · 맛집)는 여기서 바꾸면 되고, 둘째 쪽이 시작되는 자리의 띠에도 같은 글자가 나옵니다 -->
+    <!-- ▼ T / F 단추. 작은 글씨(주식 · AI · 테크 / 옷 · 음악 · 맛집)는 여기서 바꾸면 되고, 맨 아래 단추에도 같은 글자가 나옵니다 -->
     <div class="tf" id="tf" role="group" aria-label="T 쪽과 F 쪽 골라 보기">
       <button type="button" data-side="T"><b>T</b><span class="en" lang="en">Thinking</span><small>주식 · AI · 테크</small></button>
       <button type="button" data-side="F"><b>F</b><span class="en" lang="en">Feeling</span><small>옷 · 음악 · 맛집</small></button>
@@ -706,8 +708,7 @@
   <nav class="wrap row" id="nav" aria-label="분야 바로가기"></nav>
 </div>
 
-<main>
-  <div class="wrap">
+<main class="wrap">
   <label class="search">
     <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.2 12.2L16 16"/></svg>
     <input id="q" type="search" placeholder="검색  Search" aria-label="검색" autocomplete="off">
@@ -717,17 +718,10 @@
     <div class="head reveal"><h2>글</h2><span class="en" lang="en">Notes</span><span class="count" id="notes-count"></span></div>
     <ul class="posts" id="posts"></ul>
   </section>
-  </div>
-  <!-- 두 쪽: F 쪽과 T 쪽이 위아래로 이어집니다 (어느 쪽이 위에 올지는 맨 위의 FIRST_SIDE 가 정함).
-       쪽마다 띠(둘째 쪽에만 보임) · 바로가기 칸 · 분야 목록이 들어가고, 내용은 스크립트가 채웁니다.
-       바로가기 칸: T 쪽에는 주식·책, F 쪽에는 옷장·맛집 (어느 쪽에 나올지는 아래 DOORS 에서 정함) -->
-  <div id="sides">
-  <div class="side" id="side-F" data-side="F">
-  <div class="band" hidden></div>
-  <div class="wrap">
-  <div class="quick"></div>
-  <div class="list"></div>
-  <!-- 영화·음악 칸: 아래 MOVIES·MUSIC 목록에 넣으면 여기에 나타납니다. F 쪽 끝에 보입니다 (책은 T 쪽의 "책" 버튼을 누르면 열립니다) -->
+  <!-- 바로가기 칸: T 쪽에는 주식·책, F 쪽에는 옷장·맛집 (누르면 각 화면이 열립니다. 어느 쪽에 나올지는 아래 DOORS 에서 정함) -->
+  <div class="quick" id="quick"></div>
+  <div id="list"></div>
+  <!-- 영화·음악 칸: 아래 MOVIES·MUSIC 목록에 넣으면 여기에 나타납니다. F 쪽에만 보입니다 (책은 T 쪽의 "책" 버튼을 누르면 열립니다) -->
   <div id="shelf">
     <section id="movies" class="shelf">
       <div class="head reveal"><h2>영화</h2><span class="en" lang="en">Movies</span><span class="count" id="movies-count"></span></div>
@@ -740,19 +734,9 @@
       <ul class="picks" id="music-list"></ul>
     </section>
   </div>
-  </div>
-  </div>
-  <div class="side" id="side-T" data-side="T">
-  <div class="band" hidden></div>
-  <div class="wrap">
-  <div class="quick"></div>
-  <div class="list"></div>
-  </div>
-  </div>
-  </div>
-  <div class="wrap" id="tail">
+  <!-- 맨 아래 단추: 반대쪽(T ↔ F)으로 넘어갑니다. 글자는 위쪽 T / F 단추에서 그대로 가져옵니다 -->
+  <button type="button" class="other reveal" id="other" hidden></button>
   <div class="empty" id="empty" hidden>조건에 맞는 항목이 없습니다.<button type="button" id="reset">전체 보기</button></div>
-  </div>
 </main>
 
 <footer><div class="wrap"><p class="mark" aria-hidden="true">JIN's Archive</p></div></footer>
@@ -817,7 +801,7 @@
    why  : 한 줄 추천 이유. 따옴표 "" 안에 쓰면 이름 아래에 종류 대신 나타나고, 비워두면 종류가 보입니다.
    type : 종류. 위쪽 골라 보기 버튼이 이 글자대로 자동으로 만들어집니다.
    img  : (선택) 새로 추가한 항목에 그림을 넣고 싶으면 img: "그림 주소" 를 덧붙이세요. 없으면 이름 첫 글자가 나옵니다.
-   side : 분야가 나오는 쪽. "T" 면 T 쪽, "F" 면 F 쪽에 나옵니다. 반대쪽으로 옮기려면 이 글자만 바꾸면 되고, side 를 아예 빼면 위에 놓인 쪽에 나옵니다.
+   side : 분야가 나오는 쪽. "T" 면 T 쪽, "F" 면 F 쪽에 나옵니다. 반대쪽으로 옮기려면 이 글자만 바꾸면 되고, side 를 아예 빼면 양쪽에 다 나옵니다.
           같은 쪽 안에서는 여기 적은 순서대로 나옵니다. (검색할 때는 쪽에 상관없이 전부 찾습니다) */
 const LIST = [
   { field: "패션", en: "Fashion", side: "F", items: [
@@ -1118,7 +1102,7 @@ ROOMS.stocks.links = [
 /* 묶음 제목 줄({ group })은 빼고 센 개수 */
 const roomCount = room => room.items.filter(item => item.title).length;
 
-/* ▼ 바로가기 칸이 나오는 쪽 (그쪽이 시작되는 자리에 놓임). side 를 "T" / "F" 로 바꾸면 그쪽으로 옮겨 갑니다.
+/* ▼ 맨 위 바로가기 칸이 나오는 쪽. side 를 "T" / "F" 로 바꾸면 그쪽으로 옮겨 갑니다.
    같은 쪽에서는 여기 적은 순서대로 왼쪽부터 놓이고, 칸 크기는 모두 같습니다. (key 는 건드리지 않습니다) */
 const DOORS = [
   { key: "closet", side: "F" },   /* 옷장 */
@@ -1126,7 +1110,7 @@ const DOORS = [
   { key: "food",   side: "F" },   /* 맛집 */
   { key: "books",  side: "T" }    /* 책 */
 ];
-/* ▼ 영화·음악 칸이 나오는 쪽 ("T" 또는 "F". 그쪽의 끝에 놓입니다. "" 로 비우면 두 쪽이 다 끝난 맨 아래에 놓입니다) */
+/* ▼ 영화·음악 칸이 나오는 쪽 ("T" 또는 "F". "" 로 비우면 양쪽에 다 나옵니다) */
 const SHELF_SIDE = "F";
 
 const POSTS = [
@@ -1151,23 +1135,11 @@ function el(tag, props, ...children) {
   return node;
 }
 
-/* 어떤 쪽(T / F)의 칸들이 들어가는 상자. 쪽을 안 적었거나 없는 쪽이면 위에 놓인 쪽의 상자 */
-function sideBox(side) {
-  return document.getElementById("side-" + side) || document.querySelector("#sides > .side");
-}
-
 function start() {
   const all = LIST.flatMap(g => g.items);
   const pic = item => item.img || ICONS[item.url] || "";
-  /* side: 지금 화면에 보이는 쪽 ("T" 또는 "F"). 스크롤하면 아래 watchSide 가 바꿔 줌 */
-  const state = { type: "전체", q: "", side: document.body.dataset.side === "T" ? "T" : "F" };
-  /* 두 쪽의 상자: FIRST_SIDE 로 정한 쪽이 위에 오게 순서를 맞추고, 영화·음악 칸을 SHELF_SIDE 쪽의 끝으로 옮김 */
-  const sidesBox = document.getElementById("sides");
-  sidesBox.prepend(document.getElementById("side-" + (FIRST_SIDE === "T" ? "T" : "F")));
-  const sideBoxes = [...sidesBox.children];
-  const shelf = document.getElementById("shelf");
-  const shelfHome = SHELF_SIDE ? document.getElementById("side-" + SHELF_SIDE) : null;
-  (shelfHome ? shelfHome.lastElementChild : document.getElementById("tail")).append(shelf);
+  /* side: 지금 보고 있는 쪽 ("T" 또는 "F"). 처음 값은 파일 위쪽 <body> 바로 아래에서 정해 둔 것 */
+  const state = { type: "전체", q: "", side: document.body.dataset.side === "F" ? "F" : "T" };
 
   /* 첫 화면 숫자 */
   const youtube = all.filter(i => i.type === "유튜브").length;
@@ -1197,7 +1169,7 @@ function start() {
   const order = ["유튜브", "사이트", "앱", "블로그"];
   const types = [...new Set(all.map(i => i.type))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
   const typeBtns = ["전체", ...types].map(t => {
-    const num = el("i", { textContent: all.filter(i => t === "전체" || i.type === t).length });   /* 개수: 두 쪽을 합친 것 (종류를 고르면 두 쪽에서 다 골라 보여 주므로) */
+    const num = el("i");   /* 개수: 지금 보는 쪽에 맞춰 아래 apply 에서 적음 */
     const btn = el("button", { type: "button", className: "type" }, t, en(t), num);
     btn.dataset.kind = t;   /* 종류마다 색이 다름 (색은 위쪽 꾸밈 부분의 [data-kind=...] 에서 바꿈) */
     if (t !== "전체") btn.prepend(kindIcon(t));
@@ -1205,7 +1177,7 @@ function start() {
       if (state.type === t) return;
       state.type = t; apply();
       /* 종류를 바꾸면 남은 칸들이 위에서부터 차례로 살짝 떠오르며 나타남 */
-      const shown = [...document.querySelectorAll(".quick:not([hidden]), #notes:not([hidden]), .list > section:not([hidden])")];
+      const shown = [...document.querySelectorAll("#quick:not([hidden]), #notes:not([hidden]), #list > section:not([hidden])")];
       shown.forEach((box, n) => {
         box.classList.remove("swap"); void box.offsetWidth;
         box.style.setProperty("--swap", Math.min(n, 5) * 45 + "ms");
@@ -1249,7 +1221,7 @@ function start() {
     section.style.setProperty("--h", HUES[i % HUES.length]);
     /* 대표 몇 개만 보이고, 누르면 나머지가 펼쳐지는 버튼 */
     const more = el("button", { type: "button", className: "more" });
-    const g = { box: sideBox(group.side), chip, cards, count, num, section, more, open: false, n: 0 };   /* box: 이 분야가 들어가는 쪽의 상자 */
+    const g = { side: group.side, chip, cards, count, num, section, more, open: false, n: 0 };
     more.addEventListener("click", () => {
       g.open = !g.open;
       apply();
@@ -1258,7 +1230,7 @@ function start() {
       fit();
     });
     section.append(more);
-    g.box.querySelector(".list").append(section);
+    document.getElementById("list").append(section);
     return g;
   });
   /* 분야마다 처음에 보여 줄 개수: 폰 4개, 넓은 화면 6개. 목록 위쪽에 적은 순서대로 대표가 됩니다. */
@@ -1270,16 +1242,27 @@ function start() {
   /* 고른 조건에 맞는 카드만 보이기 */
   const empty = document.getElementById("empty");
   const input = document.getElementById("q");
+  const quick = document.getElementById("quick");
+  const other = document.getElementById("other");
   function apply() {
     const q = state.q.trim().toLowerCase();
-    /* 종류를 고르거나 검색하면 두 쪽에서 다 찾음 */
+    /* 평소에는 지금 보고 있는 쪽(T / F)의 분야만 보이고, 검색할 때는 양쪽을 다 찾음. side 를 안 적은 분야는 양쪽에 다 나옴 */
+    const inScope = g => !!q || !g.side || g.side === state.side;
+    /* 종류 버튼의 숫자도 그 범위 안에서 셈. 하나도 없는 종류의 버튼은 숨기고, 그 종류를 골라 둔 상태였으면 "전체"로 되돌림 */
+    typeBtns.forEach(({ t, btn, num }) => {
+      const n = groups.filter(inScope).reduce((sum, g) => sum + g.cards.filter(c => t === "전체" || c.item.type === t).length, 0);
+      num.textContent = n;
+      btn.hidden = !n;
+      if (!n && state.type === t) state.type = "전체";
+    });
     let shown = 0;
     const filtering = state.type !== "전체" || !!q;
     const limit = firstCount();
     groups.forEach(g => {
+      const mine = inScope(g);
       let n = 0;
       g.cards.forEach(c => {
-        const ok = (state.type === "전체" || c.item.type === state.type) && (!q || c.hay.includes(q));
+        const ok = mine && (state.type === "전체" || c.item.type === state.type) && (!q || c.hay.includes(q));
         if (ok) n++;
         /* 고르거나 검색하는 중이 아니면 대표 몇 개만 보이기 */
         c.li.hidden = !ok || (!filtering && !g.open && n > limit);
@@ -1294,121 +1277,102 @@ function start() {
       g.count.textContent = n + "개";
       shown += n;
     });
-    /* 종류를 고르거나 검색하는 동안에는 글·바로가기·영화·음악 칸을 잠시 숨김 */
-    document.getElementById("notes").hidden = !POSTS.length || filtering;
-    shelf.hidden = filtering;
-    if (shelf.hidden) pauseBgm();
-    sideBoxes.forEach((box, at) => {
-      /* 쪽마다 따로, 보이는 분야끼리 번호를 01부터 다시 매김.
-         카드가 하나뿐인 분야가 둘 이상 이어지면 반쪽 칸으로 줄여 나란히 놓음 (짝이 없이 혼자 남는 분야는 줄이지 않음) */
-      const mine = groups.filter(g => g.box === box && g.n > 0);
-      let run = [];
-      const pair = () => {
-        const upTo = wideScreen.matches ? run.length : run.length - run.length % 2;   /* 폰은 두 칸씩 짝이 맞는 데까지만 */
-        run.forEach((g, n) => g.section.classList.toggle("mini", run.length > 1 && n < upTo));
-        run = [];
-      };
-      mine.forEach((g, n) => {
-        g.num.textContent = String(n + 1).padStart(2, "0");
-        if (g.n === 1) return run.push(g);
-        pair();
-        g.section.classList.remove("mini");
-      });
+    /* 보이는 분야끼리 번호를 01부터 다시 매김.
+       카드가 하나뿐인 분야가 둘 이상 이어지면 반쪽 칸으로 줄여 나란히 놓음 (짝이 없이 혼자 남는 분야는 줄이지 않음) */
+    let run = [];
+    const pair = () => {
+      const upTo = wideScreen.matches ? run.length : run.length - run.length % 2;   /* 폰은 두 칸씩 짝이 맞는 데까지만 */
+      run.forEach((g, n) => g.section.classList.toggle("mini", run.length > 1 && n < upTo));
+      run = [];
+    };
+    groups.filter(g => g.n > 0).forEach((g, n) => {
+      g.num.textContent = String(n + 1).padStart(2, "0");
+      if (g.n === 1) return run.push(g);
       pair();
-      /* 바로가기 칸: 모두 같은 크기로 두 개씩 나란히 놓이고, 홀수 개일 때만 첫 칸이 한 줄을 다 씀 */
-      const quick = box.querySelector(".quick");
-      const doors = [...quick.children];
-      const odd = doors.length % 2;
-      doors.forEach((door, i) => {
-        const place = i - odd;   /* 한 줄을 다 쓰는 첫 칸은 -1, 그 뒤로 0(왼쪽) 1(오른쪽) 2(왼쪽) … */
-        door.classList.toggle("big", place < 0);
-        door.classList.toggle("right", place % 2 === 1);
-      });
-      quick.hidden = filtering || !doors.length;
-      /* 이 쪽에 보일 것이 하나도 없으면(고르거나 검색해서 다 걸러졌을 때) 쪽을 통째로 숨김. 띠는 둘째 쪽부터 나옴 */
-      box.hidden = !mine.length && quick.hidden && (shelf.hidden || !box.contains(shelf));
-      box.querySelector(".band").hidden = !at;
+      g.section.classList.remove("mini");
     });
+    pair();
     empty.hidden = shown > 0;
+    /* 종류를 고르거나 검색하는 동안에는 글·바로가기·영화·음악 칸과 맨 아래 단추를 잠시 숨김. 영화·음악 칸은 SHELF_SIDE 쪽에만 나옴 */
+    document.getElementById("notes").hidden = !POSTS.length || filtering;
+    document.getElementById("shelf").hidden = filtering || (!!SHELF_SIDE && SHELF_SIDE !== state.side);
+    if (document.getElementById("shelf").hidden) pauseBgm();
+    other.hidden = filtering || !other.dataset.side;
+    /* 바로가기 칸: 지금 쪽의 칸만 보임. 모두 같은 크기로 두 개씩 나란히 놓이고, 홀수 개일 때만 첫 칸이 한 줄을 다 씀 */
+    const doors = [...quick.children].filter(door => {
+      const on = !door.dataset.side || door.dataset.side === state.side;
+      door.hidden = !on;
+      door.classList.remove("big", "right");
+      return on;
+    });
+    const odd = doors.length % 2;
+    doors.forEach((door, i) => {
+      const place = i - odd;   /* 한 줄을 다 쓰는 첫 칸은 -1, 그 뒤로 0(왼쪽) 1(오른쪽) 2(왼쪽) … */
+      door.classList.toggle("big", place < 0);
+      door.classList.toggle("right", place % 2 === 1);
+    });
+    quick.hidden = filtering || !doors.length;
+    /* 갈 곳이 숨겨진 이름(반대쪽 분야, 종류를 고르거나 검색하는 동안의 글·영화·음악)은 위쪽 줄에서도 숨김 */
+    document.querySelectorAll("#nav a").forEach(a => {
+      const box = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (box) a.hidden = !box.getClientRects().length;
+    });
     typeBtns.forEach(({ t, btn }) => btn.setAttribute("aria-pressed", t === state.type));
     if (filtering) document.querySelectorAll(".reveal").forEach(n => n.classList.add("in"));
-    /* 칸이 숨거나 나타나서 화면이 달라졌으니, 지금 보이는 쪽과 위쪽 줄을 다시 맞춤 */
-    if (ready) watchSide();
-    markNav();
   }
   input.addEventListener("input", () => { state.q = input.value; apply(); });
   document.getElementById("reset").addEventListener("click", () => { state.type = "전체"; state.q = input.value = ""; apply(); });
 
-  /* ── 두 쪽 (T / F) 사이 오가기 ── */
+  /* ── T ↔ F 바꾸기 ── */
   const tfBtns = [...document.querySelectorAll("#tf button")];
   let show = null;   /* 스크롤하면 차례로 나타나게 하는 감시자 (아래에서 만듦) */
-  let ready = false; /* 처음 화면을 다 차린 뒤부터 스크롤을 따라감 */
-  /* 쪽이 시작되는 자리의 띠에 위쪽 T / F 단추의 글자를 그대로 옮겨 적음 (띠는 둘째 쪽에만 보임) */
-  sideBoxes.forEach(box => {
-    const btn = tfBtns.find(b => b.dataset.side === box.dataset.side);
-    if (btn) box.querySelector(".band").append(el("div", { className: "wrap reveal" }, ...[...btn.children].map(n => n.cloneNode(true))));
-  });
-  /* 위쪽 단추에 지금 보이는 쪽을 표시 */
+  /* 단추에 지금 쪽을 표시하고, 맨 아래 단추에는 반대쪽 단추의 글자를 그대로 옮겨 적음 */
   function markSide() {
     tfBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.side === state.side));
+    const next = tfBtns.find(b => b.dataset.side !== state.side);
+    if (!next) return;
+    other.dataset.side = next.dataset.side;
+    other.replaceChildren(...[...next.children].map(n => n.cloneNode(true)), el("span", { className: "go", innerHTML: ARROW }));
+    other.setAttribute("aria-label", next.dataset.side + " 쪽 보기");
   }
-  /* 위쪽 줄에는 지금 보이는 쪽의 분야 이름만 보임. 갈 곳이 숨겨진 이름(고르거나 검색하는 동안의 글·영화·음악)도 숨김 */
-  function markNav() {
-    document.querySelectorAll("#nav a").forEach(a => {
-      const box = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
-      if (!box) return;
-      const home = box.closest(".side");
-      a.hidden = !box.getClientRects().length || (!!home && home.dataset.side !== state.side);
-    });
-  }
-  /* 스크롤 자리로 지금 보이는 쪽을 알아냄: 화면 중간쯤의 선을 넘어 올라온 쪽 가운데 맨 아래 것. 쪽이 바뀌면 색·단추·위쪽 줄을 맞춤 */
-  function watchSide() {
-    const live = sideBoxes.filter(box => box.offsetHeight);
-    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const line = innerHeight * (atEnd ? 0.85 : 0.45);
-    let now = (live[0] || sideBoxes[0]).dataset.side;
-    live.forEach(box => { if (box.getBoundingClientRect().top <= line) now = box.dataset.side; });
-    if (now === state.side) return;
-    state.side = now;
-    paintSide(now);
+  function setSide(side, toTop) {
+    if (side === state.side || !tfBtns.some(b => b.dataset.side === side)) return;
+    state.side = side; state.type = "전체"; state.q = input.value = "";
+    paintSide(side);
+    /* 주소 끝도 맞춰 둠: 처음 열리는 쪽이면 아무것도 안 붙고, 반대쪽이면 ?f (또는 ?t). 이 주소를 복사해 두면 그쪽이 먼저 열림 */
+    try {
+      const rest = location.search.slice(1).split("&").filter(p => p && !/^[ft](=|$)/i.test(p));
+      if (side !== FIRST_SIDE) rest.unshift(side.toLowerCase());
+      history.replaceState(null, "", location.pathname + (rest.length ? "?" + rest.join("&") : "") + location.hash);
+    } catch (err) {}
+    /* 칸들을 눈에 안 띄게 숨긴 상태로 되돌려 두면, 처음 열었을 때처럼 위에서부터 차례로 다시 나타남 */
+    const main = document.querySelector("main");
+    const again = show ? [...main.querySelectorAll(".reveal")] : [];
+    main.classList.add("still");
+    again.forEach(n => { n.classList.remove("in"); n.style.transitionDelay = ""; });
+    apply();
     markSide();
-    markNav();
+    void main.offsetWidth;
+    main.classList.remove("still");
+    document.getElementById("types").scrollLeft = document.getElementById("nav").scrollLeft = 0;
     groups.forEach(g => g.chip.classList.remove("on"));
-    document.getElementById("nav").scrollLeft = 0;
+    if (toTop) {
+      /* 맨 아래 단추로 넘어왔을 때: 새 쪽의 맨 위에서 시작 (키보드로 쓰는 사람을 위해 초점도 위쪽 단추로 옮김) */
+      const root = document.documentElement;
+      root.style.scrollBehavior = "auto"; scrollTo(0, 0); root.style.scrollBehavior = "";
+      const now = tfBtns.find(b => b.dataset.side === side);
+      if (now) now.focus({ preventScroll: true });
+    }
+    again.forEach(n => show.observe(n));
   }
-  addEventListener("scroll", watchSide, { passive: true });
-  addEventListener("resize", watchSide);
-  /* T / F 단추를 누르면 그쪽이 시작되는 자리로 감 (종류를 고르거나 검색하던 것은 풂). jump 가 참이면 미끄러지지 않고 바로 감 */
-  function goSide(side, jump) {
-    const box = sideBoxes.find(b => b.dataset.side === side);
-    if (!box) return;
-    if (state.type !== "전체" || state.q) { state.type = "전체"; state.q = input.value = ""; apply(); }
-    const root = document.documentElement;
-    if (jump) root.style.scrollBehavior = "auto";
-    scrollTo(0, box === sideBoxes[0] ? 0 : box.getBoundingClientRect().top + scrollY - document.querySelector(".bar").offsetHeight + 1);
-    if (jump) root.style.scrollBehavior = "";
-  }
-  tfBtns.forEach(b => b.addEventListener("click", () => goSide(b.dataset.side)));
+  tfBtns.forEach(b => b.addEventListener("click", () => setSide(b.dataset.side)));
+  other.addEventListener("click", () => setSide(other.dataset.side, true));
 
   setupNotes();
   setupShelf();
   setupQuick();
   markSide();
   apply();
-  /* 주소 끝에 ?t (또는 ?f) 를 붙여 열었으면 그쪽이 시작되는 자리에서부터 보여 줌 (새로 고침·뒤로 가기로 돌아온 때는 보던 자리 그대로) */
-  try {
-    const came = performance.getEntriesByType("navigation")[0];
-    if (state.side !== sideBoxes[0].dataset.side && (!came || came.type === "navigate")) {
-      const asked = state.side;
-      goSide(asked, true);
-      /* 그림·글꼴이 늦게 들어와 자리가 밀렸으면, 다 불러온 뒤 한 번 더 맞춤 (그사이 직접 움직였으면 그대로 둠) */
-      let moved = false;
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
-      if (document.readyState !== "complete") addEventListener("load", () => { if (!moved) goSide(asked, true); }, { once: true });
-    }
-  } catch (err) {}
-  ready = true;
-  watchSide();
 
   /* 이름이 길어 단어 중간에서 끊기는 카드는 한 줄을 다 쓰게 하기 */
   function fit() {
@@ -1566,7 +1530,7 @@ function setupBgm() {
   document.addEventListener("securitypolicyviolation", e => { if (String(e.blockedURI).includes("youtube")) box.classList.add("off"); });
   return true;
 }
-/* 음악 칸이 화면에서 빠질 때(종류를 고르거나 검색할 때) 노래를 멈춤. 숨은 채로 소리만 나지 않게 */
+/* 음악 칸이 화면에서 빠질 때(T 쪽으로 넘어가거나 종류를 고르거나 검색할 때) 노래를 멈춤. 숨은 채로 소리만 나지 않게 */
 function pauseBgm() {
   const frame = document.querySelector("#bgm iframe");
   try { if (frame && frame.contentWindow) frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}', BGM_HOST); } catch (err) {}
@@ -1584,8 +1548,9 @@ function stockPile() {
   ];
   return el("span", { className: "pile logo" }, ...cards.map(src => el("img", { src, alt: "" })));
 }
-/* 바로가기 칸. 칸마다 자기 쪽(T / F)의 맨 위에 들어감 (어느 쪽에 나올지는 위의 DOORS 에서 정함) */
+/* 맨 위 바로가기 칸. 네 칸을 다 만들어 두고, 지금 보는 쪽의 칸만 보이게 함 (어느 쪽에 나올지는 위의 DOORS 에서 정함) */
 function setupQuick() {
+  const box = document.getElementById("quick");
   /* 칸마다 왼쪽 위에 들어가는 그림: 옷장은 옷 사진 묶음(폰 네 장, 넓은 화면 여섯 장), 주식은 로고 카드 세 장, 나머지는 선 그림.
      옷장 칸의 사진을 바꾸려면 아래 "br1", "t5" … 자리에 파일 맨 아래 IMG 에 있는 사진 이름을 적으면 됩니다 */
   const ART = {
@@ -1602,8 +1567,9 @@ function setupQuick() {
       el("b", {}, el("span", { className: "en", lang: "en", textContent: en }), title),
       el("small", { textContent: sub }),
       el("span", { className: "go", innerHTML: ARROW }));
+    door.dataset.side = side || "";   /* 이 칸이 나오는 쪽 */
     door.addEventListener("click", e => open(e, door));
-    sideBox(side).querySelector(".quick").append(door);   /* 이 칸이 나오는 쪽의 상자에 넣음 */
+    box.append(door);
   };
   DOORS.forEach(({ key, side }) => {
     if (key === "closet") {
