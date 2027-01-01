@@ -504,6 +504,17 @@
   .reader[data-theme="books"] { --bg: #f5eee1; --card: #fffaf0; --ink: #2c2219; --sub: #6d5c49; --line: #e4d6bd; --hint: #9b876c;
     background: radial-gradient(90% 40% at 50% 0%, rgb(214 178 120 / 0.28), transparent 70%), var(--bg); }
   .reader[data-theme="books"] .rd-body h2 { font-family: "Cormorant Garamond", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif; font-weight: 700; font-size: 32px; }
+  /* 책 화면: 영화 화면과 같은 줄 방식. 책다운 점은 세 가지만 — 종이빛 바탕, 줄마다 책이 놓인 선반 한 줄, 뒷면의 도서 카드(줄 쳐진 종이) */
+  .reader[data-theme="books"] .rd-body .date:first-child { color: #a9804a; }
+  .reader[data-theme="books"] .mv-label b { font-family: "Cormorant Garamond", "Noto Serif KR", "Nanum Myeongjo", Georgia, serif; font-weight: 700; font-size: 32px; letter-spacing: -0.01em; }
+  .reader[data-theme="books"] .mv-strip { padding-bottom: 4px;
+    background: linear-gradient(#cdb78f, #e2d3b6) no-repeat 0 calc(2px + var(--w) * 1.5) / 100% 4px; }
+  .reader[data-theme="books"] .mv-item .cl-face { border-radius: 4px 9px 9px 4px; box-shadow: 0 12px 16px -12px rgb(70 48 20 / 0.55), 0 0 0 1px rgb(70 48 20 / 0.08); }
+  .reader[data-theme="books"] .mv-name { margin-top: 18px; }
+  .reader[data-theme="books"] .mv-ticket { background: var(--card) !important; }
+  .reader[data-theme="books"] .mv-t-top { border-bottom: 1.5px solid rgb(176 84 62 / 0.45); }
+  .reader[data-theme="books"] .mv-t-why { background: repeating-linear-gradient(transparent 0 21px, rgb(109 92 73 / 0.16) 21px 22px); }
+  .reader[data-theme="books"] .flow.poster img { background: var(--card); }
   .reader[data-theme="food"] { --bg: #fff3e8; --card: #ffffff; --ink: #2b1a12; --sub: #7a5a48; --line: #f4d6bf; --hint: #b9805c;
     background: radial-gradient(90% 42% at 50% 0%, rgb(255 138 76 / 0.30), transparent 70%), var(--bg); }
   .reader[data-theme="food"] .rd-body h2 { color: #c2411c; }
@@ -1054,9 +1065,8 @@ const CLOTHES = [
    body    : 본문. ` 와 ` 사이에 그대로 쓰면 됩니다. 한 줄을 비우면 문단이 나뉘고,
              줄 맨 앞에 "## "를 붙이면 작은 제목이 됩니다.
    글이 하나도 없으면 글 칸은 사이트에 보이지 않습니다. */
-/* ▼ 영화·책 목록: 아래처럼 한 줄씩 넣으면 됩니다 (why 를 비우면 "이유 미작성"). 영화는 F 쪽 위의 "영화" 칸을 누르면 열리는 화면에 나옵니다
-   { title: "제목", by: "감독 또는 지은이", why: "추천 이유 한 줄" }, */
-/* ▼ 영화는 옷장처럼 줄마다 옆으로 넘겨 봅니다. { group } 줄이 한 줄(시리즈나 갈래)의 시작이고, 그 아래 영화들이 그 줄에 놓입니다.
+/* ▼ 영화·드라마 목록: F 쪽 위의 "영화 · 드라마" 칸을 누르면 열리는 화면에 나옵니다 (책 목록은 아래 BOOKS)
+   영화는 옷장처럼 줄마다 옆으로 넘겨 봅니다. { group } 줄이 한 줄(시리즈나 갈래)의 시작이고, 그 아래 영화들이 그 줄에 놓입니다.
    줄    : { group: "줄 이름", en: "영어 이름(크게 보임)", hue: 줄의 색(0~360. 0 빨강, 40 주황, 140 초록, 215 파랑, 265 보라) }
    영화  : { title: "제목", en: "포스터 자리에 크게 적히는 영어 제목", year: 개봉 연도, by: "감독", why: "한 줄 이유 (비우면 이유 미작성)" }
    포스터: img 에 포스터 그림 주소를 적으면 카드에 포스터가 보입니다. 그림 파일을 사이트에 넣어 둔 것이 아니라 영화 정보 사이트 TMDB(themoviedb.org)에 있는
@@ -1127,7 +1137,19 @@ const MUSIC = [
    재생기를 빼려면 url 을 "" 로 비웁니다. title·by 는 재생기 옆에 보이는 곡 제목과 가수입니다.
    (소리는 방문자가 재생 단추를 눌러야 납니다. 브라우저가 저절로 재생되는 소리를 막기 때문입니다) */
 const BGM = { title: "block my number", by: "Hayes Mint", url: "https://www.youtube.com/watch?v=knImjsUz-_k" };
+/* ▼ 책 목록: 영화와 같은 방식입니다 (T 쪽 위의 "책" 칸을 누르면 열리는 화면). { group } 줄이 책장 한 칸(갈래)의 시작이고, 그 아래 책들이 그 칸에 놓입니다.
+   책  : { title: "제목", en: "표지 자리에 크게 적히는 영어 제목", year: 처음 나온 해, by: "지은이", why: "한 줄 이유 (비우면 이유 미작성)" }
+   표지: img 에 표지 그림 주소를 적으면 카드에 표지가 보입니다. 공개 책 정보 사이트 Open Library(openlibrary.org)의 표지를 주소로 불러오는 것이라
+         책 화면 맨 아래에 출처가 적힙니다. 한국어판 표지는 거기에 없는 경우가 많아 원서 표지가 나옵니다. img 를 빼면 영어 제목을 적은 카드가 대신 나옵니다.
+         새 책의 표지 주소: openlibrary.org 에서 책을 찾아 표지 그림 주소의 숫자(…/b/id/숫자-L.jpg)를 OLCOVER + "숫자-L.jpg" 자리에 적습니다 */
+const OLCOVER = "https://covers.openlibrary.org/b/id/";
 const BOOKS = [
+  { group: "과학", en: "Science", hue: 150 },
+  { title: "이기적 유전자", en: "The Selfish Gene", year: 1976, by: "리처드 도킨스", why: "", img: OLCOVER + "133936-L.jpg" },
+  { title: "도파민네이션", en: "Dopamine Nation", year: 2021, by: "애나 렘키", why: "", img: OLCOVER + "11757830-L.jpg" },
+  { group: "자기계발", en: "Self-Help", hue: 28 },
+  /* 한국 책이라 Open Library 에 표지가 없음 → 제목을 적은 카드로 나옴 */
+  { title: "세이노의 가르침", year: 2023, by: "세이노", why: "" }
 ];
 /* 맛집: by 에는 동네·메뉴 (예: "부천 · 제육볶음"), 주식: by 에는 종목 분류나 한 줄 설명.
    주식 칸에는 금액·수익률·보유 수량 같은 돈 정보는 적지 않습니다. */
@@ -1183,8 +1205,11 @@ const US_STOCKS = [
 ];
 /* 맛집·영화·책·주식 화면: 맨 위 바로가기 칸을 누르면 열립니다 (옷장과 같은 방식) */
 const ROOMS = {
-  books:  { title: "책", en: "Books", sub: "읽은 책", items: BOOKS },
-  movies: { title: "영화 · 드라마", en: "Movies & Series", sub: "본 영화와 드라마", unit: "편", strips: true, items: MOVIES },   /* strips: 옷장처럼 줄마다 옆으로 넘겨 보는 화면 */
+  /* strips: 옷장처럼 줄마다 옆으로 넘겨 보는 화면. tag 는 카드 뒷면 맨 위의 작은 영어 글자, hint 는 맨 아래 안내, credit 은 바깥에서 불러온 그림의 출처(주소에 from 이 들어 있을 때만 적힘) */
+  books:  { title: "책", en: "Books", sub: "읽은 책", unit: "권", strips: true, items: BOOKS, tag: "LIBRARY CARD", hint: "옆으로 밀어 넘기고, 표지를 누르면 뒤집힙니다",
+    credit: { from: "openlibrary.org", label: "표지 출처 ", name: "Open Library", url: "https://openlibrary.org/" } },
+  movies: { title: "영화 · 드라마", en: "Movies & Series", sub: "본 영화와 드라마", unit: "편", strips: true, items: MOVIES, tag: "ADMIT ONE", hint: "옆으로 밀어 넘기고, 포스터를 누르면 뒤집힙니다",
+    credit: { from: "tmdb.org", label: "포스터 출처 ", name: "TMDB", url: "https://www.themoviedb.org/" } },
   food:  { title: "맛집", en: "Restaurants", sub: "가 본 식당 목록", items: FOOD },
   stocks: { title: "주식", en: "Stocks", sub: "섹터별 관심 종목", unit: "개 섹터", note: "개인적으로 지켜보는 목록입니다. 투자 권유가 아닙니다.", items: STOCKS }
 };
@@ -1796,7 +1821,7 @@ function stripRows(room) {
         front.append(pic);
       }
       const back = el("span", { className: "cl-face back mv-ticket" },
-        el("span", { className: "mv-t-top" }, el("span", { className: "mv-t-tag", lang: "en", textContent: "ADMIT ONE" }),
+        el("span", { className: "mv-t-top" }, el("span", { className: "mv-t-tag", lang: "en", textContent: room.tag || "" }),
           el("b", { textContent: item.title }), info ? el("span", { className: "mv-t-by", textContent: info }) : ""),
         el("span", { className: "mv-t-why", textContent: item.why || "이유 미작성" }));
       const card = el("button", { type: "button", className: "cl-card" }, front, back);
@@ -1842,11 +1867,14 @@ function openRoom(room, opener) {
   if (room.strips && roomCount(room)) {
     const rows = stripRows(room);
     rows.forEach(row => { row.querySelectorAll(".flipped").forEach(card => card.classList.remove("flipped")); });
-    /* 포스터를 바깥(TMDB)에서 불러오는 영화가 있으면 맨 아래에 출처를 적음 */
-    const credit = room.items.some(item => /tmdb\.org/.test(item.img || ""))
-      ? el("div", { className: "mv-credit" }, "포스터 출처 ", el("a", { href: "https://www.themoviedb.org/", target: "_blank", rel: "noopener", textContent: "TMDB" })) : "";
-    showReader([...head, el("div", { className: "mv-screen", lang: "en", textContent: "SCREEN" }), posterBand(room), ...rows,
-      el("div", { className: "mv-hint", textContent: "옆으로 밀어 넘기고, 포스터를 누르면 뒤집힙니다" }), credit], opener, true, Object.keys(ROOMS).find(k => ROOMS[k] === room));
+    /* 그림을 바깥(영화: TMDB, 책: Open Library)에서 불러오는 것이 있으면 맨 아래에 출처를 적음 */
+    const key = Object.keys(ROOMS).find(k => ROOMS[k] === room);
+    const c = room.credit;
+    const credit = c && room.items.some(item => (item.img || "").includes(c.from))
+      ? el("div", { className: "mv-credit" }, c.label, el("a", { href: c.url, target: "_blank", rel: "noopener", textContent: c.name })) : "";
+    /* 영화 화면에만 맨 위에 "SCREEN" 선이 있음 (책 화면은 줄마다 책이 놓이는 선반이 그 자리를 대신함) */
+    showReader([...head, key === "movies" ? el("div", { className: "mv-screen", lang: "en", textContent: "SCREEN" }) : "", posterBand(room), ...rows,
+      el("div", { className: "mv-hint", textContent: room.hint || "" }), credit], opener, true, key);
     /* 열 때마다 줄을 처음 자리로 되돌리고, 넘길 것이 없는 줄의 좌우 버튼은 숨김 */
     rows.forEach(row => {
       const strip = row.querySelector(".mv-strip");
